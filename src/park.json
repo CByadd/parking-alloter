@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "parking-aloter",
+  "private_key_id": "7de0620ee6af567de02f441c52fa61f6c019d82d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDBETl8YFLjmB5l\n7RgqpghasOyX8TkV3XkVRMGliPLVnwJkd5x20oEVtqg8iN/8qlsfpH6lFrFn+mo2\n+Yj1AtgLY+sLFgCLdJfK/TQqIJMFD9OgoYdHJ6GvO6w6jaIaHk/I4cxPSdLHUZn4\nnqBewyGQ10URmQ9VecRCObbT/1SJO7lAgJZAwFwtmdsR/kCvRg542W2KtbHgmsTT\nN9coqGYXsJqIeCd+BnU98aNNkGgMRWGpNQ24UYPRw8XQQKFJh+xERF+XThdhKSEi\nw9j7yJRh3tztOoaqvYbRd2wL9dIYSpZ50BU9yisfpMZteWNfXw1cwBkVg4gPU458\nLH2H4esLAgMBAAECggEAAPNoVT8GvLsi6PN5xdk3kDbGueJLSEumDjyZETRrqox0\ngi4Jq/84F9BXf4sgYPZDv3wRwmmuv5gL34JEbvy8z2NhfcHVOlzC3K5N0bVtv9wm\nNC3Lzvf1vAvYOqRFOozeqli5uFwbliZvZiscDv5llC8steVZWvmNiPmnd2YZavJF\nDNVSjxSiocRvH8W9Q6zL4T5NUM8K61YD9lLk8NKw8Tg6Q+gLdkmEAVPtXq3UId2V\nCRZsP/wxAPslYJdUaKPVgbM7af/8qx1xJbSst9qFC0QrBTo3MR3DpMQEEta0zpbi\n3A1SujKo6gWORJY6rU3H6grqwNFSBUpujmtSiZkzMQKBgQDj6jMAuf75kpK/3GJr\nbZQqvBJ1BzbczuWQHGSAI6cT+ojWRQY/KEv9uwZXuCGvjCuzfyEDuBLWhd4Qj7v3\nR5f9umfDldtyRUJ2oZKZt1zRqOhMogzKplgMSeDDGoOH3luwV1NOpltjxWUUfdc8\nnnc7T5QwViF4CTThDZRL58nnWwKBgQDY27lycQSFplCrIKah+FGJOvgl0XJDXNsI\n9HiFKRIRyHJkA+EvD4KJvnzTrul7m62GN2nsu7cpH4yI3IBnDjawsp1r1aqhvAHv\nzbal35YuuTYxgwEXfIedPMvQ1NaZImNaufWkCceNWOUM4h/2au71/CouqcZKvq2E\nIxctHFAKEQKBgEWfYX0zVESBFfsuI5KVotF7Klg9n/DL8yyWv8y1F3Du86Yg58ub\nT7tuyn05bnDl7OOkTj2ImZiWxENi5RSg9jk4HEKPIL5Dkg4TRWlXri8N3giq6CVv\nsy3t049GJi/3KSMxSe2YvAo6Xqpn1rxZ3CpuIOKzLP4yMckeENMvN2pJAoGAIGa0\nDqVUR6PR6b+3Jfw0MozdBsmEiQwWrf/ZAgxg5sdMUCVEQAPRPUN44yf/OrjH9IXT\nDcv+Ueak2M4ZYUx+X2hQnQwPspqkr2/NGnuNtO13a25ne1rf6F5tFYa3ianZrnSa\nfyf26OefUY13uRnBGn/SzaYQOprC0jtr+xF/5AECgYEAjgtmlXQaLwoxffhuhsms\n7vj0zFjrKhWsi6J2DnGZf42aAZ5JffPAxjnT4DOO2ONpi6lQqy90+GJ96prOie/C\nOF0uj97KyYmD0q8iJYt9VaieMDdpGJEI8BZU0NIZ4R9RiSNnLG6+jJvIvu8NZZHe\ncITdSGIMIhe2IFeyWF/K0AM=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-vf3xx@parking-aloter.iam.gserviceaccount.com",
+  "client_id": "102536782779507847993",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-vf3xx%40parking-aloter.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
