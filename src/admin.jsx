@@ -26,7 +26,7 @@ const Admin = () => {
       id: item.id,
       username: item.username,
       parkingSlotNumber: item.parkingSlot?.number || "N/A",  // Ensure number is present
-      parkingSlotName: item.parkingSlot?.name || "N/A",      // Ensure name is present
+      // Ensure name is present
     }));
 
     console.log("Data being exported:", flatData); // Log the flattened data to inspect
@@ -48,8 +48,8 @@ const Admin = () => {
           <tr>
             <th>ID</th>
             <th>Username</th>
-            <th>Parking Slot</th>
-            <th>Parking Name</th>
+            <th>Parking Slot Number</th>
+          
           </tr>
         </thead>
         <tbody>
@@ -58,7 +58,6 @@ const Admin = () => {
               <td>{item.id}</td>
               <td>{item.username}</td>
               <td>{item.parkingSlot?.number || "N/A"}</td>
-              <td>{item.parkingSlot?.name || "N/A"}</td>
             </tr>
           ))}
         </tbody>

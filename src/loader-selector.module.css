@@ -81,6 +81,10 @@
   position: relative;
 }
 
+.selector_main_con p a{
+  font-size: 5rem;
+}
+
 .generate-btn.animating {
   pointer-events: none;
 }
@@ -95,4 +99,88 @@
 
 .generate-slot {
   animation: slideUp 0.5s ease-out;
+}
+
+
+
+.slotContainer{
+  /* background: cyan; */
+  width: 70dvw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.slotButton{
+width: 80px;
+height: 80px;
+border-radius: 50%;
+outline: none;
+border: none;
+transition: .2s ease;
+border: 2px transparent solid;
+padding: 15px;
+font-size: 80%;
+cursor: pointer;
+}
+.slotButton.assigned{
+  border: 2px turquoise solid;
+  color: turquoise;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.slotButton:hover{
+  scale: .97;
+  background: rgb(54, 134, 134);
+  border: 2px white solid;
+  color: white;
+  
+}
+
+.modal{
+  display: flex;
+  position: absolute;
+  background: rgba(0, 0, 0, 0.87);
+  width: 100dvw;
+  height: 100dvh;
+  top: 0;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.modalContent{
+  /* background: cyan; */
+  width: 30%;
+  height: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.modalContent a{
+
+font-size: 1.2rem;
+background: transparent;
+text-align: center;
+margin-top: 1rem;
+}
+
+.modalbutton_con{
+  display: flex;
+}
+
+@media only screen and (max-width: 800px){
+  .modalContent{
+    width: 80%;
+    /* background: red; */
+  }
+  .modalContent h4{
+    width: 100%;
+    text-align: center;
+  }
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from './firebase'; // Import Firestore instance
 import { collection, getDocs } from 'firebase/firestore';
-import bg from './bg.svg';
+// import bg from './bg.svg';
 import styles from './loader.module.css';
 
 const Login = ({ setLoggedInUser }) => {
@@ -44,7 +44,7 @@ const Login = ({ setLoggedInUser }) => {
           if (assignedSlot) {
             navigate('/slot');
           } else {
-            navigate('/selector');
+            navigate('/selectorbox');
           }
         }
       } else {
@@ -71,7 +71,7 @@ const Login = ({ setLoggedInUser }) => {
           </div>
         </div>
       )}
-      <img src={bg} alt="background" className="bg" />
+      {/* <img src={bg} alt="background" className="bg" /> */}
       <h2>Login</h2>
       <input
         type="text"
