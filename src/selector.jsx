@@ -115,8 +115,9 @@ const Selector = ({ loggedInUser }) => {
         </>
       ) : (
         <>
+        <h4>{loggedInUser.username}</h4>
           <h3>Generate a Parking Slot</h3>
-          <h4>{loggedInUser.username}</h4>
+          
           <span>
             <img
               src="https://cdn-icons-png.flaticon.com/128/15561/15561506.png"
