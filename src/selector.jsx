@@ -46,7 +46,7 @@ const Selector = ({ loggedInUser }) => {
   const handleSlotGeneration = async () => {
     if (selectedSlot) return;
 
-    setAnimating(true); // Start animation
+
 
     try {
       const availableSlots = parkingData.filter(slot => !slot.assigned);
@@ -94,6 +94,7 @@ const Selector = ({ loggedInUser }) => {
   return (
     <div className="selector_main_con">
       <img src={bg} alt="img" className="bg" />
+
       
       {loading ? (
         <div className={styles.loading_ring}>
@@ -115,6 +116,7 @@ const Selector = ({ loggedInUser }) => {
       ) : (
         <>
           <h3>Generate a Parking Slot</h3>
+          <h4>{loggedInUser.username}</h4>
           <span>
             <img
               src="https://cdn-icons-png.flaticon.com/128/15561/15561506.png"
