@@ -21,7 +21,7 @@ const Login = ({ setLoggedInUser }) => {
     setError(''); // Clear any previous errors
 
     try {
-      const usersCollection = collection(db, 'Users');
+      const usersCollection = collection(db, 'users');
       const usersSnapshot = await getDocs(usersCollection);
       const usersList = usersSnapshot.docs.map((doc) => ({
         id: doc.id,
