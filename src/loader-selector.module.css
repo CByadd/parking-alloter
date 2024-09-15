@@ -105,11 +105,12 @@
 
 .slotContainer{
   /* background: cyan; */
-  width: 70dvw;
+  width: 90dvw;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
+  padding-bottom: 2rem;
   justify-content: center;
 }
 
@@ -124,12 +125,14 @@ border: 2px transparent solid;
 padding: 15px;
 font-size: 80%;
 cursor: pointer;
+line-height: 20px;
 }
 .slotButton.assigned{
-  border: 2px turquoise solid;
-  color: turquoise;
+  border: 2px rgb(0, 0, 0) solid;
+  color: rgb(255, 255, 255);
   cursor: not-allowed;
   pointer-events: none;
+  background: black;
 }
 
 .slotButton:hover{
@@ -142,11 +145,11 @@ cursor: pointer;
 
 .modal{
   display: flex;
-  position: absolute;
+  position: fixed;
   background: rgba(0, 0, 0, 0.87);
   width: 100dvw;
   height: 100dvh;
-  top: 0;
+  bottom: 0;
   align-items: center;
   justify-content: center;
 
@@ -160,6 +163,7 @@ cursor: pointer;
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  color: #ffffff;
 }
 
 .modalContent a{
@@ -168,6 +172,7 @@ font-size: 1.2rem;
 background: transparent;
 text-align: center;
 margin-top: 1rem;
+line-height: 35px;
 }
 
 .modalbutton_con{

@@ -75,7 +75,7 @@ const Selector = ({ loggedInUser }) => {
         parkingSlot: selected
       });
 
-      const userDoc = doc(db, 'Users', loggedInUser.id);
+      const userDoc = doc(db, 'users', loggedInUser.id);
       await updateDoc(userDoc, {
         assignedSlot: selected
       });

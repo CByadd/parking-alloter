@@ -8,8 +8,8 @@
 }
 
 body{
-  background: rgb(27, 27, 27);
-  color: white;
+  background: #d3dbdd;
+  color: rgb(0, 0, 0);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -55,6 +55,7 @@ body{
   border: none;
   outline: none;
   font-size: 15px;
+  border: 1px solid black;
 }
 
 .login_main_box button{
@@ -64,7 +65,9 @@ body{
   border: none;
   cursor: pointer;
   transition: .1s ease;
-  border: 2px transparent solid;
+  border: 2px black solid;
+  background: black;
+  color: white;
 }
 
 .login_main_box button:hover{
@@ -76,9 +79,9 @@ body{
 
 .login_main_box p{
   position: absolute;
-  color: red;
+  color: white;
   bottom: -8%;
-  background: lavenderblush;
+  background: rgb(0, 0, 0);
   width: 100%;
   height: 30px;
   display: flex;
@@ -104,6 +107,7 @@ body{
   align-items: center;
   gap: 1rem;
   border-radius: 10px;
+  
 }
 .selector_main_con h2{
   margin-top: 2rem;
@@ -114,8 +118,16 @@ body{
 }
 
 .selector_main_con h4{
-  font-size: 2rem;
+  font-size: 1.8rem;
+  flex-wrap: wrap;
+  display: flex;
+  width: 80%;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  
 }
+
 
 .selector_main_con p{
   display: flex;
@@ -195,6 +207,7 @@ body{
   justify-content: space-between;
   height: 100px;
   width: 95%;
+  color: white;
 }
 
 .navbar button{
@@ -221,6 +234,8 @@ border: 2px black solid;
 border-collapse: collapse;
 background: white;
 color: black;
+border-radius: 5px;
+overflow: hidden;
 }
 
 thead{
@@ -247,7 +262,12 @@ td{
   border: 2px black solid;
   border-collapse: collapse;
   text-align: center;
+  width: 1rem;
  
+}
+
+.slno{
+  color: white;
 }
 
 /* --------------------------------------------------------------------------------------- */
@@ -262,6 +282,15 @@ td{
   justify-content: center;
 }
 
+.slotcontainer h2{
+  font-size: 1.9rem;
+}
+
+.slotcontainer h3{
+  width: 80%;
+  line-height: 30px;
+  font-style: italic;
+}
 
 .slotcontainer button{
   width: 190px;
@@ -272,7 +301,11 @@ td{
   border-radius: 10px;
   cursor: pointer;
   transition: .2s ease;
-  border: 2px transparent solid;
+  border: 2px black solid;
+  font-size: 1.2rem;
+  background: rgb(0, 0, 0);
+  font-weight: bolder;
+  color: rgb(255, 255, 255);
 }
 
 .slotcontainer button:hover{
@@ -283,7 +316,28 @@ td{
 }
 
 
+.note{
+  font-size: 1rem;
+  text-align: center;
+  width: 90%;
+  font-style: italic;
+  line-height: 20px;
+}
 
+.slusername{
+  font-size: 1.2rem;
+  width: 80%;
+  flex-wrap: wrap;
+  line-height: 40px;
+
+  text-align: center;
+}
+
+.slinfo{
+  font-size: .6rem;
+  width: 70%;
+  
+}
 /* ---------------------------------------------------------------------------------- */
 
 
@@ -329,7 +383,7 @@ font-size: 2rem;
 
   }
   .selector_main_con h3{
-font-size: 1.8rem;
+font-size: 1.4rem;
 width: 90%;
 text-align: center;
 
@@ -352,6 +406,15 @@ text-align: center;
     font-size:3rem ;
   }
  
+  .slinfo{
+    font-size:10px;
+    line-height: 40px;
+
+  }
+
+  table{
+    font-size: .9rem;
+  }
 }
 
 

@@ -122,9 +122,9 @@ const SelectorBox = ({ loggedInUser }) => {
         </div>
       ) : selectedSlot ? (
         <>
-          <h4>{loggedInUser.username}</h4>
-          <h2>Your Assigned Parking Slot</h2>
-          <p>
+          <h4 className='slusername'>{loggedInUser.username}</h4>
+          <h2 className='slinfo'>Your Parking Slot</h2>
+          <p className='slno'>
           {selectedSlot.number}
           
             
@@ -134,6 +134,7 @@ const SelectorBox = ({ loggedInUser }) => {
         <>
           <h4>{loggedInUser.username}</h4>
           <h3>Select a Parking Slot</h3>
+          <a className='note'>Note: That All availabe Parking Slots are Arranged Random, It is Up to you What Parking Slot is going to Alloted, Every time The page is reponed or refreshed the Arrangement is shuffled. So, the Allotment of the parking slot are turly Random</a>
           <div className={styles.slotContainer}>
             {parkingData.map((slot) => (
               <button
@@ -142,7 +143,7 @@ const SelectorBox = ({ loggedInUser }) => {
                 onClick={() => handleSlotSelection(slot)}
                 disabled={slot.assigned || selectedSlot !== null} // Disable all buttons after assignment
               >
-                {slot.assigned ? 'Assigned' : 'Select Slot'}
+                {slot.assigned ? 'Slot Taken' : 'Select Slot'}
               </button>
             ))}
           </div>
@@ -152,9 +153,9 @@ const SelectorBox = ({ loggedInUser }) => {
       {showModal && (
         <div className={styles.modal}>
           <div className={styles.modalContent}>
-            <h4>Confirm Slot Assignment</h4>
+            <h4>Confirmation</h4>
             <a>
-              Are you sure you want to assign this slot to yourself?
+              Are you sure you want to select this Slot?
             </a>
            <span className={styles.modalbutton_con}>
            <button onClick={confirmSelection}>Yes</button>

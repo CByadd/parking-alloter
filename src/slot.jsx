@@ -34,9 +34,9 @@ const Slot = ({ loggedInUser }) => {
 
   return (
     <div className='slotcontainer'>
-      <h2>Your Parking Slot</h2>
-      <h3>Slot has assigned Click to View</h3>
-      <button onClick={handleButtonClick}>View Details</button>
+      <h2>Confirmation Successful!</h2>
+      <h3>Your Parking Slot has been successfully Registered in the Database</h3>
+      <button onClick={handleButtonClick}>View</button>
     </div>
   );
 };
