@@ -134,7 +134,7 @@ const SelectorBox = ({ loggedInUser }) => {
         <>
           <h4>{loggedInUser.username}</h4>
           <h3>Select a Parking Slot</h3>
-          <a className='note'>Note: That All availabe Parking Slots are Arranged Random, It is Up to you What Parking Slot is going to Alloted, Every time The page is reponed or refreshed the Arrangement is shuffled. So, the Allotment of the parking slot are turly Random</a>
+          <a className='note'>Note: That All availabe Parking Slots are Arranged Using an Random Algorithm, It is Up to you What Parking Slot is going to be Alloted, Every time The page is Reopened or Refreshed the Arrangement is shuffled Once Again. So, the Allotment of the Parking Slots are turly Random</a>
           <div className={styles.slotContainer}>
             {parkingData.map((slot) => (
               <button
