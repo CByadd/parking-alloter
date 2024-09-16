@@ -1,11 +1,11 @@
 .loading_ring{
     display: flex;
-    position: absolute;
+    position: fixed;
     justify-content: center;
     background: rgba(0, 0, 0, 0.377);
     width: 100dvw;
     height: 100dvh;
-    top: -80%;
+   bottom: 0;
     justify-content: center;
     align-items: center;
     z-index: 3;

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from './firebase'; // Import Firestore instance
 import { collection, getDocs, updateDoc, doc, addDoc } from 'firebase/firestore';
-// import bg from './bg.svg';
 import styles from './loader-selector.module.css';
 
 const SelectorBox = ({ loggedInUser }) => {
@@ -20,6 +19,7 @@ const SelectorBox = ({ loggedInUser }) => {
       try {
         const parkingCollection = collection(db, 'parkingSlots');
         const allottedCollection = collection(db, 'AllottedSlots');
+        const assignedSlotsCollection = collection(db, 'AssignedParkingSlots'); // New collection
 
         // Fetch parking slots
         const parkingSnapshot = await getDocs(parkingCollection);
@@ -40,8 +40,17 @@ const SelectorBox = ({ loggedInUser }) => {
           setSelectedSlot(userAllotted.parkingSlot);
         }
 
+        // Fetch already assigned slots from the new collection
+        const assignedSnapshot = await getDocs(assignedSlotsCollection);
+        const assignedSlots = assignedSnapshot.docs.map((doc) => doc.data().parkingSlot);
+
+        // Remove already assigned slots from available parking slots
+        const availableSlots = parkingList.filter(
+          (slot) => !assignedSlots.includes(slot.number) && !slot.assigned
+        );
+
         // Shuffle parking slots for random arrangement
-        setParkingData(shuffleArray(parkingList));
+        setParkingData(shuffleArray(availableSlots));
       } catch (error) {
         console.error('Error fetching parking data:', error);
       } finally {
@@ -68,6 +77,7 @@ const SelectorBox = ({ loggedInUser }) => {
     setSlotToAssign(slot);
     setShowModal(true);
   };
+
   const confirmSelection = async () => {
     if (slotToAssign) {
       setConfirmLoading(true); // Start loading for confirmation
@@ -75,7 +85,7 @@ const SelectorBox = ({ loggedInUser }) => {
       setShowModal(false);
       setConfirmLoading(false); // Stop loading after assignment
       setIsSlotConfirmed(true); // Set slot as confirmed
-  
+
       // Redirect to the /slot page with the assigned slot
       navigate(`/slot`, { state: { assignedSlot: slotToAssign } });
     }
@@ -83,12 +93,14 @@ const SelectorBox = ({ loggedInUser }) => {
 
   const assignSlotToUser = async (slot) => {
     try {
+      // Update the parkingSlots collection
       const slotDoc = doc(db, 'parkingSlots', slot.id);
       await updateDoc(slotDoc, {
         assigned: true,
         user: loggedInUser.id,
       });
 
+      // Add to the AllottedSlots collection
       const allottedCollection = collection(db, 'AllottedSlots');
       await addDoc(allottedCollection, {
         id: loggedInUser.id,
@@ -96,6 +108,14 @@ const SelectorBox = ({ loggedInUser }) => {
         parkingSlot: slot,
       });
 
+      // Add to the new AssignedParkingSlots collection
+      const assignedSlotsCollection = collection(db, 'AssignedParkingSlots');
+      await addDoc(assignedSlotsCollection, {
+        userId: loggedInUser.id,
+        parkingSlot: slot.number, // Register only the slot number
+      });
+
+      // Update the user with assigned slot
       const userDoc = doc(db, 'users', loggedInUser.id);
       await updateDoc(userDoc, {
         assignedSlot: slot,
@@ -109,8 +129,6 @@ const SelectorBox = ({ loggedInUser }) => {
 
   return (
     <div className="selector_main_con">
-      {/* <img src={bg} alt="img" className="bg" /> */}
-
       {loading || confirmLoading ? (
         <div className={styles.loading_ring}>
           <div className={styles.lds_ring}>
@@ -124,17 +142,15 @@ const SelectorBox = ({ loggedInUser }) => {
         <>
           <h4 className='slusername'>{loggedInUser.username}</h4>
           <h2 className='slinfo'>Your Parking Slot</h2>
-          <p className='slno'>
-          {selectedSlot.number}
-          
-            
-          </p>
+          <p className='slno'>{selectedSlot.number}</p>
         </>
       ) : (
         <>
           <h4>{loggedInUser.username}</h4>
           <h3>Select a Parking Slot</h3>
-          <a className='note'>Note: That All availabe Parking Slots are Arranged Using an Random Algorithm, It is Up to you What Parking Slot is going to be Alloted, Every time The page is Reopened or Refreshed the Arrangement is shuffled Once Again. So, the Allotment of the Parking Slots are turly Random</a>
+          <a className='note'>
+            Note: All available Parking Slots are arranged using a random algorithm. It is up to you which Parking Slot will be allotted. Every time the page is reopened or refreshed, the arrangement is shuffled once again. So, the allotment of the Parking Slots is truly random.
+          </a>
           <div className={styles.slotContainer}>
             {parkingData.map((slot) => (
               <button
@@ -154,13 +170,11 @@ const SelectorBox = ({ loggedInUser }) => {
         <div className={styles.modal}>
           <div className={styles.modalContent}>
             <h4>Confirmation</h4>
-            <a>
-              Are you sure you want to select this Slot?
-            </a>
-           <span className={styles.modalbutton_con}>
-           <button onClick={confirmSelection}>Yes</button>
-           <button onClick={() => setShowModal(false)}>No</button>
-           </span>
+            <a>Are you sure you want to select this Slot?</a>
+            <span className={styles.modalbutton_con}>
+              <button onClick={confirmSelection}>Yes</button>
+              <button onClick={() => setShowModal(false)}>No</button>
+            </span>
           </div>
         </div>
       )}
@@ -168,7 +182,7 @@ const SelectorBox = ({ loggedInUser }) => {
       {/* Display this div after confirmation */}
       {isSlotConfirmed && (
         <div className={styles.confirmationMessage}>
-          <p>Slot has been successfully assigned! Your slot is  </p>
+          <p>Slot has been successfully assigned! Your slot is {selectedSlot.number}</p>
         </div>
       )}
     </div>

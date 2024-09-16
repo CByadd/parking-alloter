@@ -13,6 +13,7 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+    
 }
 
 *:focus{
@@ -137,6 +138,7 @@ body{
   position: relative;
   align-items: center;
   justify-content: center;
+  text-align: center;
   
 }
 
